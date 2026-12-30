@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sitra Mahazzah Mosque War Room</title>
+<meta name="claude:search" content="A dark, one-screen control-room dashboard for a mosque design and build contract. It shows progress and SPI gauges, planned against actual progress, manpower, work done by building area, a completion countdown and a short site story video with photos. Also called a project war room, project dashboard or status board.">
+<style>
+/* Aswaq War Room style: one screen at 1366x768 and up, stacks on small screens */
+:root{--bg:#050b14;--panel:#0b1626;--line:#1d3552;--ink:#f4f7fb;--ink2:#a9b8cc;--ink3:#8296ae;--green:#2ee6a6;--red:#ff5c5c;--amber:#ffa500;--blue:#5b9bf0;
+--mono:"DejaVu Sans Mono",Consolas,"SF Mono",Menlo,monospace;--h:clamp(12px,1.6vh,17px);--v:clamp(20px,3.3vh,38px);--s:clamp(12px,1.5vh,16px)}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;padding:8px 10px;overflow:hidden;color-scheme:dark}
+button{font:inherit;color:var(--ink2);background:var(--panel);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--amber)}
+.w{height:100%;max-width:1920px;margin:0 auto;display:flex;flex-direction:column;gap:7px}
+.m{font-family:var(--mono);font-variant-numeric:tabular-nums}.g1{color:var(--green)}.am{color:var(--amber)}.mu{color:var(--ink3)}
+.top{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;font-size:clamp(14px,2vh,20px);flex:none}
+.top b{letter-spacing:2px}.top .sp{flex:1}.top img{height:32px;border-radius:4px;background:#fff;padding:2px}
+.live{display:inline-flex;align-items:center;gap:8px;background:#d92626;color:#fff;font-weight:700;padding:2px 12px;border-radius:6px;letter-spacing:2px}
+.live i{width:11px;height:11px;border-radius:50%;background:#fff;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:.25}}
+.tabs{display:flex;gap:6px;font-size:var(--s)}.tabs button{padding:4px 12px;position:relative;overflow:hidden}
+.tabs [aria-selected=true]{color:var(--ink);border-color:var(--blue);background:#0f2340}.tabs i{position:absolute;left:0;bottom:0;height:2px;background:var(--blue);width:0}
+.tk{height:clamp(28px,3.8vh,42px);background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;position:relative;flex:none}
+.tk div{position:absolute;inset:0 auto 0 0;display:flex;align-items:center;white-space:nowrap;font-size:clamp(13px,1.8vh,18px);animation:sc 60s linear infinite}
+.tk span{margin-right:44px}.tk em{font-style:normal;color:var(--ink2)}@keyframes sc{to{transform:translateX(-50%)}}
+.scr{flex:1;min-height:0;display:flex;flex-direction:column;gap:7px}
+.k{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;flex:none}
+.t,.pn{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;position:relative;overflow:hidden}
+.t p{margin:0;font-size:var(--s);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.t b{display:block;font-size:var(--v);line-height:1.15;white-space:nowrap}
+h2{font-size:var(--h);color:var(--ink2);letter-spacing:1px;text-transform:uppercase;margin:0 0 4px;font-weight:600;flex:none}
+.bd{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1.25fr);grid-template-rows:minmax(0,1fr) minmax(0,1.15fr);gap:7px}
+.pn{display:flex;flex-direction:column;min-height:0}.fill{flex:1;min-height:0}.ev{display:flex;flex-direction:column;justify-content:space-evenly}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.gg>div{display:flex;flex-direction:column;justify-content:center;min-height:0;text-align:center;font-size:12px;color:var(--ink2)}
+.gg svg{flex:0 1 150px;min-height:0;width:100%}.gg b{font-size:clamp(15px,2.3vh,26px);color:var(--ink)}
+.nd{transform-origin:130px 140px;transition:transform 1.6s cubic-bezier(.3,1.3,.5,1)}
+.fig{position:relative}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.r{display:flex;align-items:center;gap:10px;font-size:var(--s)}.r>span:first-child{width:32%;flex:none;color:var(--ink2)}.r>b{width:64px;text-align:right;flex:none}
+.bar{flex:1;height:12px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;border-radius:6px;background:var(--c)}
+.wf h3{font-size:var(--s);margin:0;color:var(--ink)}.wf{display:grid;grid-template-columns:104px minmax(0,1fr);gap:2px 12px;border-bottom:1px solid var(--line);padding:3px 0}.wf:last-child{border:0}
+.wf ul{margin:0;padding:0;list-style:none;font-size:clamp(12px,1.42vh,15px);line-height:1.32;color:#d5deea}.wf li::before{content:"✓";color:var(--green);margin-right:7px}.wf li.p::before{content:"●";color:var(--amber)}
+.c3{grid-column:3;grid-row:1/3;display:flex;flex-direction:column;gap:7px;min-height:0}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:5px}.cd div{background:#071222;border:1px solid var(--line);border-radius:6px;text-align:center;font-size:12px;color:var(--ink3)}.cd b{display:block;color:var(--ink);font-size:clamp(15px,2.3vh,24px)}
+.cam{padding:0}.cam .hd{display:flex;align-items:center;gap:6px;padding:5px 8px 5px 12px;font-size:var(--s);flex:none}.cam .hd span{flex:1;font-weight:700;letter-spacing:1px}.cam .hd button{padding:3px 10px}.cam .hd [aria-pressed=true]{color:#04121c;background:var(--amber);border-color:var(--amber);font-weight:700}
+.ph{position:relative;background:#000}.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}.ph img.on{opacity:1}
+.cap{padding:5px 12px;font-size:var(--s);color:var(--amber);flex:none;min-height:30px}
+table{border-collapse:collapse;width:100%;font-size:var(--s)}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--ink3);font-weight:600}th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}
+.sm{font-size:clamp(12px,1.35vh,14px);color:var(--ink3);margin:4px 0 0}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:5px}.gal button{padding:0;overflow:hidden;min-height:0;position:relative}.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nt{font-size:12px;color:var(--ink3);text-align:center;flex:none}
+dialog{border:1px solid var(--line);background:#000;color:var(--ink);padding:0;border-radius:8px;width:min(96vw,1280px)}dialog::backdrop{background:#000c}dialog img,dialog video{display:block;width:100%;max-height:82vh;object-fit:contain}dialog p{margin:0;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}dialog button{padding:8px 16px}
+@media(max-width:1000px),(max-height:600px){html,body,.w{height:auto}body{overflow:auto}.bd{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto}.bd>*{grid-column:auto!important;grid-row:auto!important}.pn{min-height:230px}.pn.cp{min-height:0}.c3{grid-column:1/-1!important}.ph{aspect-ratio:16/9;flex:none}.k{grid-template-columns:repeat(3,minmax(0,1fr))}.gal{min-height:260px}.tabs button,.hd button{min-height:44px}}
+@media(max-width:620px){.bd{grid-template-columns:minmax(0,1fr)}.k{grid-template-columns:repeat(2,minmax(0,1fr))}.top .sp{display:none}.t p{white-space:normal}.t b{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.tk{overflow-x:auto}}
+</style></head><body><div class="w">
+<div class="top"><span class="live"><i></i>LIVE</span><img src="img/bareeq.jpg" alt="Bareeq"><b>SITRA MAHAZZAH MOSQUE WAR ROOM</b><span class="mu" style="font-size:.8em">Figures at 23 Dec 2026</span><span class="sp"></span>
+<span class="m g1" id="ck"></span></div>
+<div class="tk"><div class="m" id="t1"></div></div>
+<section class="scr" id="s0"><div class="k" id="k0"></div><div class="bd">
+<div class="pn"><h2>Progress · SPI</h2><div class="gg fill"><div><svg id="g0" viewBox="0 0 260 160" role="img" aria-label="Actual progress 22.25 percent, planned 12.5 percent"></svg><b class="m">22.25%</b>Actual (blue mark: planned)</div><div><svg id="g1" viewBox="0 0 260 160" role="img" aria-label="SPI 1.78"></svg><b class="m">1.78</b>SPI, from progress %</div></div></div>
+<div class="pn" style="grid-column:1;grid-row:2"><h2>Site at 23 December</h2><div class="fill ev" id="site"></div></div>
+<div class="pn" style="grid-column:2;grid-row:1"><h2>Planned vs actual</h2><div class="fig fill"><svg id="sc" role="img" aria-label="At 23 December 2026: actual 22.25 percent, planned 12.5 percent, time elapsed 23 percent"></svg></div></div>
+<div class="pn" style="grid-column:2;grid-row:2"><h2>Work fronts</h2><div class="fill ev" id="wf"></div></div>
+<div class="c3"><div class="pn cp" style="flex:none"><h2>Contract completion</h2><div class="m am" style="font-size:clamp(22px,3.6vh,40px);font-weight:700;line-height:1.1">01 Oct 2027</div><div class="sm">Forecast finish and delay days: not in the report</div><div class="cd"><div><b class="m" id="c0">–</b>days</div><div><b class="m" id="c1">–</b>hours</div><div><b class="m" id="c2">–</b>min</div><div><b class="m" id="c3">–</b>sec</div></div></div>
+<div class="pn cam fill"><div class="hd"><span>SITE VIEW</span><button id="mv" aria-pressed="true">Story video</button><button id="mp" aria-pressed="false">Photos</button><button id="mx" aria-label="Enlarge">⤢</button></div><div class="ph fill" id="ph"><video id="vd" src="vid/story.mp4" poster="img/poster.jpg" muted autoplay loop playsinline controls></video></div><div class="cap" id="cap"></div></div></div>
+</div></section>
+<div class="tk"><div id="t2" style="animation-duration:80s"></div></div>
+<div class="nt">Source: project status report, 23 December 2026. A dash means the report gives no figure. For information only: not a notice, instruction, approval or determination under the Contract.</div>
+</div><dialog id="dl"><div id="dm"></div><p><span id="dc"></span><button id="dx">Close</button></p></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),D={planned:12.5,actual:22.25,spi:1.78,elapsed:84,days:365,mp:65,mpPlan:45,finish:'2027-10-01T00:00:00+03:00'};
+const P=[['1-elevation','Left side elevation, mosque building'],['2-compaction','1st layer backfilling and compaction in progress, mosque building'],['3-roof','Roof parapet block work completed, mosque building'],['4-mehrab','Mehrab parapet core wall casting completed'],['5-accommodation','Roof beam bottom works in progress, accommodation building'],['6-minaret','Minaret core wall +6.050 to +8.450 m, shuttering and reinforcement']];
+const tile=a=>a.map(k=>`<div class="t"><p>${k[0]}</p><b class="m ${k[3]||''}">${k[1]}</b><p>${k[2]}</p></div>`).join('');
+$('k0').innerHTML=tile([['Physical progress','22.25%','Planned 12.5%'],['Variance','+9.75 pts','Ahead of plan','g1'],['SPI','1.78','Actual ÷ planned progress','g1'],['Time elapsed','23.0%','84 of 365 days'],['Direct manpower','65','Planned 45']]);
+const row=(n,v,t,c)=>`<div class="r"><span>${n}</span><div class="bar"><i style="width:${v}%;--c:${c}"></i></div><b class="m">${t}</b></div>`;
+$('site').innerHTML=row('Manpower planned',45/65*100,'45','var(--blue)')+row('Manpower actual',100,'65','var(--green)')+row('Days used',23,'84','var(--amber)')+row('Days left',77,'281','var(--line)').replace('--c:var(--line)','--c:#8296ae')+'<div class="r"><span>Inspections</span><span class="mu">not in the report</span></div><div class="r"><span>Submittals</span><span class="mu">not in the report</span></div>';
+$('wf').innerHTML=[['Mosque building',['Roof hollow-core slab erected and grouted','Mehrab slab, roof beam and parapet core wall cast','Roof parapet block work'],['1st layer backfilling and compaction']],['Accommo&shy;dation',['1st floor beam, RCC slab and hollow-core slab cast'],['Roof beam bottom works']],['Minaret',['Core wall cast to +6.050 m','Shuttering and reinforcement to +8.450 m'],[]]].map(w=>`<div class="wf"><h3>${w[0]}</h3><ul>${w[1].map(x=>`<li>${x}</li>`).join('')}${w[2].map(x=>`<li class="p">${x}, in progress</li>`).join('')}</ul></div>`).join('');
+const tick=[['PROGRESS','22.25%'],['PLANNED','12.5%'],['SPI','1.78'],['MANPOWER','65 / 45'],['TIME ELAPSED','84 / 365 d'],['CONTRACT FINISH','01 OCT 2027']].map(t=>`<span><em>${t[0]}</em> <b class="am">${t[1]}</b></span>`).join('');$('t1').innerHTML=tick+tick;
+const nw=['Actual progress is 9.75 points ahead of plan at 23 December','Roof hollow-core slab erected and grouted in the mosque building','Mehrab parapet core wall casting completed','Minaret core wall cast to +6.050 m, next lift shuttered and reinforced to +8.450 m','1st floor slab cast in the accommodation building','Contract completion 1 October 2027'].map(n=>`<span>▸ ${n}</span>`).join('');$('t2').innerHTML=nw+nw;
+const pt=(f,r)=>[130-r*Math.cos(Math.PI*f),140-r*Math.sin(Math.PI*f)],arc=(a,b,c)=>{const p=pt(a,105),q=pt(b,105);return `<path d="M${p}A105,105 0 0 1 ${q}" stroke="${c}" stroke-width="16" fill="none"/>`};
+const nd='<g class="nd"><line x1="130" y1="140" x2="42" y2="140" stroke="#f4f7fb" stroke-width="4"/></g><circle cx="130" cy="140" r="8" fill="#f4f7fb"/>';
+const a=pt(.125,92),b=pt(.125,120);
+$('g0').innerHTML=arc(0,1,'#1d3552')+arc(0,.2225,'#2ee6a6')+`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#5b9bf0" stroke-width="5"/>`+nd;
+$('g1').innerHTML=arc(0,.45,'#ff5c5c')+arc(.45,.5,'#ffa500')+arc(.5,1,'#2ee6a6')+nd+'<text x="130" y="24" fill="#a9b8cc" font-size="14" text-anchor="middle">1.0</text>';
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,set=f=>[['g0',.2225],['g1',.89]].forEach(([g,v])=>$(g).querySelector('.nd').style.transform=`rotate(${f??v*180}deg)`);
+set();const sweep=()=>{set(180);setTimeout(set,1000)};if(!still){setTimeout(sweep,400);setInterval(sweep,15000)}
+const draw=()=>{const s=$('sc'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const L=44,R=16,T=12,B=24,x=d=>L+(W-L-R)*d/365,y=p=>H-B-(H-T-B)*p/100;
+ let g=[0,25,50,75,100].map(p=>`<line x1="${L}" x2="${W-R}" y1="${y(p)}" y2="${y(p)}" stroke="#1d3552"/><text x="${L-6}" y="${y(p)+4}" text-anchor="end" fill="#a9b8cc" font-size="12">${p}%</text>`).join('');
+ g+=[['Oct 26',0,'start'],['Jan 27',92],['Apr',182],['Jul',273],['Oct 27',365,'end']].map(m=>`<text x="${x(m[1])}" y="${H-6}" fill="#a9b8cc" font-size="12" text-anchor="${m[2]||'middle'}">${m[0]}</text>`).join('');
+ g+=`<line x1="${x(0)}" y1="${y(0)}" x2="${x(365)}" y2="${y(100)}" stroke="#8296ae" stroke-dasharray="4 5"/><text x="${W-R}" y="${y(58)}" text-anchor="end" fill="#a9b8cc" font-size="12">Even pace to finish</text><line x1="${x(84)}" x2="${x(84)}" y1="${T}" y2="${y(0)}" stroke="#ffa500" stroke-dasharray="3 3"/><text x="${x(84)+6}" y="${T+11}" fill="#ffa500" font-size="13">23 Dec</text>`;
+ g+=[[12.5,'#5b9bf0','Planned 12.5%',10],[22.25,'#2ee6a6','Actual 22.25%',2]].map(q=>`<line x1="${x(0)}" y1="${y(0)}" x2="${x(84)}" y2="${y(q[0])}" stroke="${q[1]}" stroke-width="3"/><circle cx="${x(84)}" cy="${y(q[0])}" r="6" fill="${q[1]}"/><text x="${x(84)+30}" y="${y(q[0])+q[3]}" fill="${q[1]}" font-size="14" font-weight="700">${q[2]}</text>`).join('');
+ s.innerHTML=g};
+const ro=new ResizeObserver(draw);ro.observe($('sc'));
+const z=n=>String(n).padStart(2,'0'),clock=()=>{$('ck').textContent=new Date().toLocaleString('en-GB',{timeZone:'Asia/Bahrain',hour12:false,day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'})+' BAH';const t=Math.max(0,(new Date(D.finish)-new Date())/1000);$('c0').textContent=Math.floor(t/86400);$('c1').textContent=z(Math.floor(t%86400/3600));$('c2').textContent=z(Math.floor(t%3600/60));$('c3').textContent=z(Math.floor(t%60))};clock();setInterval(clock,1000);
+const vd=$('vd'),ph=$('ph');vd.muted=true;ph.insertAdjacentHTML('beforeend',P.map(p=>`<img src="img/${p[0]}.jpg" alt="${p[1]}" hidden>`).join(''));
+const im=[...ph.querySelectorAll('img')];let k=0,mode='v';
+const show=()=>{const v=mode=='v';vd.hidden=!v;im.forEach((e,i)=>{e.hidden=v;e.classList.toggle('on',i==k)});$('cap').textContent=v?'Site story from the 23 December photos (41 s, no sound)':P[k][1];$('mv').ariaPressed=v;$('mp').ariaPressed=!v;v?vd.play().catch(()=>{}):vd.pause()};show();
+$('mv').onclick=()=>{mode='v';show()};$('mp').onclick=()=>{mode='p';show()};setInterval(()=>{if(mode=='p'){k=(k+1)%P.length;show()}},6000);
+const big=(h,c)=>{vd.pause();$('dm').innerHTML=h;$('dc').textContent=c;$('dl').showModal()},pic=i=>big(`<img src="img/${P[i][0]}.jpg" alt="">`,P[i][1]);
+$('mx').onclick=()=>mode=='v'?big('<video src="vid/story.mp4" controls autoplay muted playsinline></video>','Site story, 23 December 2026'):pic(k);
+$('dx').onclick=()=>$('dl').close();$('dl').onclose=()=>{$('dm').innerHTML='';if(mode=='v')vd.play().catch(()=>{})};
+}
+</script></body></html>
